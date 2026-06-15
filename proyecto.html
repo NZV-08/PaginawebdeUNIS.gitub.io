@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<HTML lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=devive-width, initial-scale=1.0">
+<title>Universidades para Ingeniería en México</title>
+<style>
+body {
+font-family: 'Segoe UI',
+Tahoma, Geneva, Verdana, sans-serif;
+background-color: #8bb7e2;
+margin: 0;
+padding: 20px;
+color: #ffffff;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+background-color: rgb(255, 255, 255);
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+h1 {
+text-align: center;
+color: #1a3e6f;
+margin-bottom: 10px;
+}
+table {
+width: 100%;
+max-width: 1100px;
+border-collapse: collapse;
+margin: 20px auto;
+font-size: 0.95em;
+background-color: rgb(105, 173, 156);
+border-radius: 8px;
+overflow: hidden;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+th {
+background-color: #1a3e6f;
+color: rgb(178, 214, 255);
+font-weight: 600;
+padding: 12px 8px;
+text-align: center;
+}
+td { 
+padding: 15px 8px;
+border-bottom: 1px solid #3dac94;
+text-align: center;
+vertical-align: middle;
+}
+tr:nth-child(even) {
+background-color: #488d82;
+}
+tr:hover {
+background-color: #678eb3;
+}
+.uni-logo {
+width: 100px;
+height: 100px;
+object-fit: contain;
+border-radius: 8px;
+background-color: #ffffff;
+padding: 5px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.uni-link {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+background-color: #1a3e6f;
+color: rgb(255, 255, 255);
+padding: 8px 14px;
+text-decoration: none;
+border-radius: 8px;
+font-size: 0.9em;
+transition: background-color 0.3s, transform 0.2s;
+}
+.uni-link:hover {
+background-color: #0f2a4a;
+transform: translateY(-1px);
+}
+.main-nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+background-color: #ffffff;
+padding: 14px 20px;
+border-radius: 12px;
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+margin-bottom: 20px;
+}
+.nav-brand {
+font-size: 1.1rem;
+font-weight: 700;
+color: #1a3e6f;
+}
+.nav-links {
+list-style: none;
+margin: 0;
+padding: 0;
+display: flex;
+gap: 16px;
+align-items: center;
+}
+.nav-links li {
+position: relative;
+}
+.nav-links a {
+color: #1a3e6f;
+text-decoration: none;
+padding: 8px 10px;
+border-radius: 8px;
+transition: background-color 0.2s ease, color 0.2s ease;
+display: inline-block;
+}
+.nav-links a:hover {
+background-color: rgba(26, 62, 111, 0.08);
+}
+.dropdown-menu {
+position: absolute;
+top: calc(100% + 8px);
+left: 0;
+background-color: #ffffff;
+border-radius: 10px;
+box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+opacity: 0;
+visibility: hidden;
+transform: translateY(10px);
+transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+min-width: 190px;
+z-index: 10;
+}
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+.dropdown-menu li {
+border-bottom: 1px solid #eef2f5;
+}
+.dropdown-menu li:last-child {
+border-bottom: none;
+}
+.dropdown-menu a {
+display: block;
+padding: 10px 14px;
+color: #1a3e6f;
+}
+.dropdown-menu a:hover {
+background-color: rgba(26, 62, 111, 0.08);
+}
+@media screen and (max-width: 820px) {
+.main-nav {
+flex-direction: column;
+align-items: stretch;
+}
+.nav-links {
+flex-wrap: wrap;
+gap: 10px;
+justify-content: center;
+}
+}
+.ripple-button {
+position: relative;
+overflow: hidden;
+border: none;
+border-radius: 8px;
+background-color: #1a3e6f;
+color: #fff;
+padding: 12px 24px;
+font-size: 1rem;
+cursor: pointer;
+box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+transition: transform 0.2s, background-color 0.3s;
+}
+.ripple-button:hover {
+transform: translateY(-2px);
+background-color: #163158;
+}
+.button-row {
+display: inline-flex;
+gap: 12px;
+margin: 20px 0;
+flex-wrap: wrap;
+justify-content: center;
+}
+.counter-row {
+display: grid;
+grid-template-columns: repeat(3, minmax(220px, 1fr));
+gap: 28px;
+max-width: 820px;
+margin: 22px auto 26px auto;
+justify-items: center;
+}
+.counter-card {
+width: 100%;
+max-width: 240px;
+background-color: rgba(255, 255, 255, 0.9);
+padding: 16px;
+border-radius: 16px;
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+color: #1a3e6f;
+text-align: center;
+animation: fadeInUp 0.8s ease both;
+}
+.counter-card:nth-child(1) { animation-delay: 0s; }
+.counter-card:nth-child(2) { animation-delay: 0.1s; }
+.counter-card:nth-child(3) { animation-delay: 0.2s; }
+.counter-card span {
+display: block;
+font-size: 2rem;
+font-weight: 700;
+margin-bottom: 8px;
+}
+.counter-label {
+font-size: 0.95rem;
+font-weight: 600;
+color: #375176;
+text-align: center;
+}
+.counter-updated {
+font-size: 0.85rem;
+color: #4a627b;
+margin-top: 8px;
+text-align: center;
+}
+.ripple-button .ripple {
+position: absolute;
+border-radius: 50%;
+transform: scale(0);
+animation: ripple-effect 0.6s linear;
+background: rgba(255, 255, 255, 0.5);
+}
+.contact-form {
+max-width: 900px;
+margin: 40px auto 20px auto;
+padding: 24px;
+background-color: rgba(255, 255, 255, 0.95);
+border-radius: 18px;
+box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
+color: #1a3e6f;
+}
+.contact-form h2 {
+margin-top: 0;
+margin-bottom: 16px;
+font-size: 1.35rem;
+}
+.contact-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 18px;
+}
+.contact-grid .form-group {
+display: flex;
+flex-direction: column;
+}
+.contact-grid label {
+margin-bottom: 6px;
+font-weight: 600;
+}
+.contact-grid input,
+.contact-grid textarea,
+.contact-grid select {
+padding: 12px 14px;
+border: 1px solid #ced7e2;
+border-radius: 12px;
+font-size: 0.95rem;
+outline: none;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.contact-grid input:focus,
+.contact-grid textarea:focus,
+.contact-grid select:focus {
+border-color: #1a3e6f;
+box-shadow: 0 0 0 4px rgba(26, 62, 111, 0.08);
+}
+.contact-grid textarea {
+resize: vertical;
+min-height: 120px;
+}
+.contact-grid .full-width {
+grid-column: 1 / -1;
+}
+.contact-form button {
+margin-top: 12px;
+}
+@media screen and (max-width: 720px) {
+.contact-grid {
+grid-template-columns: 1fr;
+}
+}
+@keyframes ripple-effect {
+100% {
+transform: scale(4);
+opacity: 0;
+}
+}
+@keyframes fadeInUp {
+from {
+  opacity: 0;
+  transform: translateY(18px);
+}
+to {
+  opacity: 1;
+  transform: translateY(0);
+}
+}
+.program-list {
+list-style-type: none;
+padding: 0;
+margin: 0;
+font-size: 0.9em;
+text-align: left;
+}
+.program-list li {
+margin-bottom: 3px;
+}
+.note {
+font-size: 0.85em;
+color: #ffffff;
+text-align: center;
+margin-top: 15px;
+}
+footer {
+text-align: center;
+margin-top: 30px;
+font-size: 0.9em;
+color: #ffffff;
+}
+
+@media screen and (max-width:700px) {
+table, thead, tbody, th, td, tr {
+display: block;
+}
+thead tr {
+position: absolute;
+top: -9999px;
+left: -9999px;
+}
+tr {
+margin-bottom: 15px;
+border: 1px solid #ccc;
+border-radius: 8px;
+overflow: hidden;
+}
+td {
+border: none;
+position: relative;
+padding-left: 50%;
+text-align: right;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+td::before {
+content: attr(data-label);
+position: relative;
+left: 0;
+
+width: 45%;
+font-weight: bold;
+text-align: left;
+padding-left: 10px;
+color: #1a3e6f;
+}
+.uni-logo {
+width: 60px;
+height: 60px;
+}
+}
+</style>
+</head>
+<body id="top">
+<nav class="main-nav">
+  <div class="nav-brand">Universidades México</div>
+  <ul class="nav-links">
+    <li><a href="#top">Inicio</a></li>
+    <li><a href="#universidades">Universidades</a></li>
+    <li><a href="#programas">Programas</a></li>
+    <li><a href="#ranking">Rankings</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<h1>Comparativa de Universidades para Ingeniería en México</h1>
+<center><div class="subtitle">Conoce las mejores opciones de universidades para estudiar ingeniería, sus programas, ubicación y rankings</div></center>
+<section class="counter-row">
+  <div class="counter-card">
+    <span class="counter-value">44,000</span>
+    <div class="counter-label">Alumnos interesados al año</div>
+  </div>
+  <div class="counter-card">
+    <span class="counter-value">43.8%</span>
+    <div class="counter-label">Porcentaje interesados</div>
+  </div>
+  <div class="counter-card">
+    <span class="counter-value">4,400</span>
+    <div class="counter-label">Se terminan inscribiendo</div>
+  </div>
+</section>
+<div id="universidades"></div>
+<div id="programas"></div>
+<table>
+    <thead>
+<tr>
+    <th>Logo</th>
+    <th>Universidad</th>
+    <th>Ubicación</th>
+    <th>Programas destacados</th>
+    <th>Rankings Nacional</th>
+    <th> Sitio Web</th>
+</tr>
+<td data-label="Logo">
+<img src="https://www.freelogovectors.net/wp-content/uploads/2020/01/UNAM_Universidad_Nacional_Autonoma_de_Mexico_Logo.png" alt="Logo UNAM" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>UNAM</strong></td>
+<td data-label="Ubicación">Ciudad de México</td>
+<td data-label="Programas destacados">
+   <p style="text-align: right;"></p>
+    <ul class="program-list">
+        <il>⚙️Ingenieria Civil</il>
+        <il>🔌Ingenieria Electrica</il>
+        <il>💻Ingenieria en Computación</il>
+        <il>🛠️Ingenieria Mecanica</il>
+    </ul></td>
+    <td data-label="Rankings">#1 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio web">
+    <a href="https://www.unam.mx" target="_blank" rel="noopener" class="uni-link">Visitar</a>
+</td>
+</tr>
+<!--IPN -->
+<tr>
+<td data-label="Logo">
+<img src="https://static.wikia.nocookie.net/logopedia/images/8/86/1024px-Logo_Instituto_Polit%C3%A9cnico_Nacional.png/revision/latest?cb=20210414194130&path-prefix=es" alt="Logo IPN" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>IPN</strong><br>Instituto Politécnico Nacional</td>
+<td data-label="Ubicación">Ciudad de México</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>📢Ingeniería en Comunicaciones</il>
+<il>🤖Ingeniería Robótica</il>
+<il>⚡Ingeniería Electrica</il>
+<il>🛠️Ingeniería Mecanica</il>
+</td>
+<td data-label="Rankings">#2 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.ipn.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--ITESM (Tec de Monterrey) -->
+<tr>
+<td data-label="Logo">
+<img src="https://brandemia.org/sites/default/files/sites/default/files/tec_monterrey_nuevo_logo.png" alt="Logo ITESM" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>ITESM</strong><br>Tecnologico de Monterrey</td>
+<td data-label="Ubicación">Monterrey, Nuevo León</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>🏭Ingeniería Industrial</il>
+<il>💾Ingeniería en Software</il>
+<il>🔬Ingeniería Biotecnologia</il>
+<il>🏍️Ingeniería Automotriz</il>
+</td>
+<td data-label="Rankings">#3 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://tec.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--UAM -->
+<tr>
+<td data-label="Logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Logo_de_la_UAM-X.png" alt="Logo UAM" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>UAM</strong><br>Universidad Autónoma Metropolitana</td>
+<td data-label="Ubicación">Ciudad de México</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>🔬Ingeniería Química</il>
+<il>⚙️Ingeniería Civil</il>
+<il>💾Ingeniería en Electrónica</il>
+<il>⚡Ingeniería en Energía</il>
+</td>
+<td data-label="Rankings">#4 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.uam.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--BUAP -->
+<tr>
+<td data-label="Logo">
+<img src="https://www.lajornadadeoriente.com.mx/wp-content/uploads/2017/12/buap-logo.png" alt="Logo BUAP" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>IPN</strong><br>Instituto Politécnico Nacional</td>
+<td data-label="Ubicación">Puebla</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>⚙️Ingeniería Civil</il>
+<il>👚Ingeniería Textil</il>
+<il>🌎Ingeniería Geofísica</il>
+<il>🏭Ingeniería Industrial</il>
+</td>
+<td data-label="Rankings">#5 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.buap.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--Universidad de Guadalajara -->
+<tr>
+<td data-label="Logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Escudo_UdeG.svg" alt="Logo Universidad de Guadalajara" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>Universidad de Guadalajara</strong><br></td>
+<td data-label="Ubicación">Guadalajara</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>🌐Ingeniería Informatica</il>
+<il>🏭Ingeniería Industrial</il>
+<il>💾Ingeniería Electrónica</il>
+<il>🌱Ingeniería Ambiental</il>
+</td>
+<td data-label="Rankings">#6 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.udg.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--UANL -->
+<tr>
+<td data-label="Logo">
+<img src="https://1000marcas.net/wp-content/uploads/2022/01/UANL-Logo.png" alt="Logo UANL" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>UANL</strong><br>Universidad Autónoma de Nuevo León</td>
+<td data-label="Ubicación">San Nicolás de los Garza, Nuevo León</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>💾Ingeniería en Software</il>
+<il>🏭Ingeniería Industrial</il>
+<il>Ingeniería en Materiales</il>
+<il>🛠️Ingeniería Mecanica</il>
+</td>
+<td data-label="Rankings">#7 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.uanl.mx/" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--UAQ -->
+<tr>
+<td data-label="Logo">
+<img src="https://vectorseek.com/wp-content/uploads/2023/08/Universidad-Autonoma-de-Queretaro-Logo-Vector.svg-.png" alt="Logo UAQ" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>UAQ</strong><br>Universidad Autónoma de Querétaro</td>
+<td data-label="Ubicación">Querétaro</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>🏍️Ingeniería Automotriz</il>
+<il>⚙️Ingeniería Civil</il>
+<il>⚡Ingeniería Electrica</il>
+<il>🛠️Ingeniería Mecanica</il>
+</td>
+<td data-label="Rankings">#8 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.uaq.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--UASLP -->
+<tr>
+<td data-label="Logo">
+<img src="https://www.vectorlogo.es/wp-content/uploads/2019/09/logo-vector-uaslp.jpg" alt="Logo UASLP" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>UASLP</strong><br>Universidad Autónoma de San Luis Potosí</td>
+<td data-label="Ubicación">San Luis Potosí</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>⚙️Ingeniería Civil</il>
+<il>💻Ingeniería en Computación</il>
+<il>🛠️Ingeniería en Metalurgica</il>
+<il>🛠️Ingeniería Mecanica</il>
+</td>
+<td data-label="Rankings">#9 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.uaslp.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--UDLAP -->
+<tr>
+<td data-label="Logo">
+<img src="https://amba.ams3.cdn.digitaloceanspaces.com/content/AA3B37B069CD78B5A49E08286B2E0AB3/4130-256.webp" alt="Logo UDLAP" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>UDLAP</strong><br>Universidad de las Americas de Puebla</td>
+<td data-label="Ubicación">Puebla</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>🏭Ingeniería Industrial</il>
+<il>🔬Ingeniería en Biotecnologia</il>
+<il>Ingeniería Financiera</il>
+<il>🛠️Ingeniería Mecatronica</il>
+</td>
+<td data-label="Rankings">#10 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.udlap.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--IBERO -->
+<tr>
+<td data-label="Logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Logo_Universidad_Iberoamericana.svg" alt="Logo IBERO" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>IBERO</strong><br>Universidad Iberoamericana</td>
+<td data-label="Ubicación">Ciudad de México</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>🔬Ingeniería Química</il>
+<il>⚙️Ingeniería Civil</il>
+<il>⚡Ingeniería Energías Renovables</il>
+<il>🛠️Ingeniería Mecanica</il>
+</td>
+<td data-label="Rankings">#11 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.ibero.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+
+<!--UGTO -->
+<tr>
+<td data-label="Logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Escudo_de_la_Universidad_de_Guanajuato_%28con_nombre%29.png" alt="Logo UGTO" class="uni-logo">
+</td>
+<td data-label="Universidad"><strong>UGTO</strong><br>Universidad de Guanajuato</td>
+<td data-label="Ubicación">Guanajuato</td>
+<td data-label="Programas destacados">
+<ul class="program-list">
+<il>📢Ingeniería en Comunicaciones</il>
+<il>🤖Ingeniería Robótica</il>
+<il>⚡Ingeniería Electrica</il>
+<il>🛠️Ingeniería Mecanica</il>
+</td>
+<td data-label="Rankings">#12 Nacional<br><small>(QS 2024)</small></td>
+<td data-label="Sitio Web"><a href="https://www.ugto.mx" target="_blank" rel="noopeenr" class="uni-link">Visitar</a></td>
+</tr>
+    </thead>
+</table>
+<section id="contacto" class="contact-form">
+  <h2>Contacto / Registro</h2>
+  <p>Envía tus dudas o regístrate para recibir información sobre programas y admisiones.</p>
+  <form>
+    <div class="contact-grid">
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+      </div>
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="+52 55 1234 5678">
+      </div>
+      <div class="form-group">
+        <label for="interes">Me interesa</label>
+        <select id="interes" name="interes">
+          <option value="programas">Programas de ingeniería</option>
+          <option value="admisiones">Admisiones</option>
+          <option value="becas">Becas y apoyos</option>
+          <option value="visita">Visitas y eventos</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos cómo podemos ayudarte" required></textarea>
+      </div>
+      <div class="form-group full-width">
+        <button type="submit" class="ripple-button">Enviar mensaje</button>
+      </div>
+    </div>
+  </form>
+</section>
+<div id="ranking" class="note">
+Los rankings son aproximados con base en publicaciones nacionales e internacionales (QS World University Rankings 2024). Los programas enlistados son solo una muestra representativa.
+</div>
+<footer>
+<p>
+Información de referencia para futuros ingenieros datos actualizados a 2025</p>
+</footer>
+<script>
+document.querySelectorAll('.ripple-button, .uni-link').forEach(function(button) {
+  button.addEventListener('click', function(event) {
+    var rect = button.getBoundingClientRect();
+    var circle = document.createElement('span');
+    var diameter = Math.max(button.clientWidth, button.clientHeight);
+    var radius = diameter / 2;
+    circle.classList.add('ripple');
+    circle.style.width = circle.style.height = diameter + 'px';
+    circle.style.left = event.clientX - rect.left - radius + 'px';
+    circle.style.top = event.clientY - rect.top - radius + 'px';
+    var ripple = button.getElementsByClassName('ripple')[0];
+    if (ripple) {
+      ripple.remove();
+    }
+    button.appendChild(circle);
+  });
+});
+
+var updateDate = document.getElementById('update-date');
+if (updateDate) {
+  var today = new Date();
+  var options = { year: 'numeric', month: 'long', day: 'numeric' };
+  updateDate.textContent = 'Actualizado: ' + today.toLocaleDateString('es-MX', options);
+}
+</script>
+</body>
+</html>
